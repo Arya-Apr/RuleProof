@@ -22,6 +22,7 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+next-env.d.ts
 playwright-report/
 test-results/
 
@@ -32,12 +33,11 @@ test-results/
 *.pt
 *.pth
 
-# Source booklets are listed as links in docs/RESEARCH.md, never committed
+# Source booklets are never committed
 *.pdf
 
 # Held-out claims stay outside the repository until Phase 8
-evals/cases/held_out/*
-!evals/cases/held_out/README.md
+evals/cases/held_out/
 
 # Claude Code personal settings
 .claude/settings.local.json
@@ -49,5 +49,6 @@ evals/cases/held_out/*
 Thumbs.db
 *.log
 
-# Private build instructions, kept only on the owner's computer
-RULEPROOF_INSTRUCTIONS.md
+# Working notes stay on the owner's computer; the README is the only Markdown file here
+*.md
+!/README.md
