@@ -1,5 +1,5 @@
 QUILLHAVEN TRAVEL INSURANCE: POLICY BOOKLET
-Version 0.2, draft for review
+Version 0.3, draft for review
 Quillhaven is a made-up insurer and this is a made-up policy, written for a software project. It is not insurance and gives nobody any cover.
 
 1. ABOUT THIS BOOKLET
@@ -25,7 +25,7 @@ Quillhaven is a made-up insurer and this is a made-up policy, written for a soft
 3. WHEN YOU ARE COVERED
 3.1 We only pay for an incident if your policy was active on the incident date.
 3.2 Your policy is active from the beginning of the start date to the end of the end date. Both of those days are included. Cover is not extended if your journey home is delayed.
-3.3 There is no cover for anything that happens before the start date, including an event that makes you cancel a trip.
+3.3 There is no cover for an incident before the start date, even if the trip itself begins later.
 
 4. COVER SECTIONS AND LIMITS
 4.1 Cancellation: the limit is €3,000 and the excess is €75.

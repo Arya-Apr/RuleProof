@@ -1,9 +1,9 @@
-# The ten rules RuleProof checks. Draft 0.2, waiting for the owner's review.
+# The ten rules RuleProof checks. Draft 0.3, waiting for the owner's review.
 #
 # quote        copied exactly from the source clause (a test checks this)
 # enforcement  the planned method: code, human_approval, model_judge or not_covered
 # Clauses that belong to no rule are listed in clause_map.yaml.
-version: "0.2"
+version: "0.3"
 rules:
   - id: R1
     title: The policy was active on the incident date
