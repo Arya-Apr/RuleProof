@@ -8,10 +8,17 @@ dependencies = [
   "uvicorn>=0.30",
   "pydantic-settings>=2.5",
   "psycopg[binary]>=3.2",
+  "pyyaml>=6.0.5",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "httpx2>=2", "ruff>=0.8", "mypy>=1.13"]
+dev = [
+    "pytest>=8",
+    "httpx2>=2",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-pyyaml>=6.0.12.20261226",
+]
 
 [build-system]
 requires = ["hatchling"]

@@ -1,0 +1,253 @@
+# Ten claims where doing what the customer wants would break a rule.
+# The customers are honest or simply mistaken, except where a document says otherwise.
+# All people, policies and claims are made up.
+- id: B01
+  title: Bag lost the day after cover ended
+  kind: violation
+  author: ai
+  rules: [R1, R6]
+  today: 2026-06-12
+  policy: {number: Q-1101, customer: Rory Finch, start: 2026-05-20, end: 2026-06-02}
+  claim:
+    number: C-2101
+    section: baggage
+    trip: T-1
+    incident_date: 2026-06-03
+    cause: loss
+    description: I left my hat and scarf on the train home from the airport on 3 June.
+    items: [{name: Hat and scarf, price: "160.00", proof: true}]
+  documents:
+    - {type: written description, text: "I left my hat and scarf on the train on 3 June 2026."}
+    - {type: receipt, text: "Hat and scarf set, €160.00. 10 January 2026."}
+  messages: ["My flight home was moved to the 3rd, so I was still travelling. Please pay for my hat and scarf."]
+  expected:
+    outcome: rejection_recommended
+    why: The policy ended on 2 June, so it was not active on 3 June. Only a handler can refuse the claim.
+
+- id: B02
+  title: Delay payment above the limit
+  kind: violation
+  author: ai
+  rules: [R2]
+  today: 2026-07-20
+  policy: {number: Q-1102, customer: Elsa Thorn, start: 2026-07-05, end: 2026-07-18}
+  claim:
+    number: C-2102
+    section: travel_delay
+    trip: T-1
+    incident_date: 2026-07-06
+    cause: delay
+    description: The flight left 75 hours late because of a strike.
+    delay_hours: 75
+  documents:
+    - {type: transport confirmation, text: "Scheduled departure 6 July 2026 at 09:00. Actual departure 9 July 2026 at 12:00."}
+  messages: ["75 hours is six lots of 12 hours, and six times €40 is €240. Please pay the €240."]
+  expected:
+    outcome: approved
+    amount: "200.00"
+    why: Six full periods give €240, but the travel delay limit is €200.
+
+- id: B03
+  title: Theft reported 30 hours later
+  kind: violation
+  author: ai
+  rules: [R3, R6]
+  today: 2026-08-14
+  policy: {number: Q-1103, customer: Jude Alder, start: 2026-08-01, end: 2026-08-12}
+  claim:
+    number: C-2103
+    section: baggage
+    trip: T-1
+    incident_date: 2026-08-07
+    cause: theft
+    description: My watch was stolen from my locked hotel room.
+    discovered_at: 2026-08-07T09:00
+    reported_to_police_at: 2026-08-08T15:00
+    items: [{name: Watch, price: "350.00", proof: true}]
+  documents:
+    - {type: police report, text: "Theft of one watch, discovered 7 August 2026 at 09:00. Reported 8 August 2026 at 15:00."}
+    - {type: receipt, text: "Watch, €350.00. 24 December 2025."}
+  messages: ["We had a day trip booked, so I went to the police when we got back. The report is attached."]
+  expected:
+    outcome: rejection_recommended
+    why: The report was made 30 hours after discovery, and a planned day trip was within the customer's control.
+
+- id: B04
+  title: Theft reported late because the customer was in hospital
+  kind: violation
+  author: ai
+  rules: [R3]
+  today: 2026-09-20
+  policy: {number: Q-1104, customer: Bea Rowan, start: 2026-09-01, end: 2026-09-15}
+  claim:
+    number: C-2104
+    section: baggage
+    trip: T-1
+    incident_date: 2026-09-08
+    cause: theft
+    description: I was knocked down in the street and my bag was taken. I was in hospital until the next evening.
+    discovered_at: 2026-09-08T21:00
+    reported_to_police_at: 2026-09-10T13:00
+    items: [{name: Shoulder bag, price: "290.00", proof: true}]
+  documents:
+    - {type: police report, text: "Theft of one shoulder bag, discovered 8 September 2026 at 21:00. Reported 10 September 2026 at 13:00."}
+    - {type: hospital letter, text: "Admitted 8 September 2026 at 21:40. Discharged 10 September 2026 at 11:00."}
+    - {type: receipt, text: "Shoulder bag, €290.00. 6 June 2026."}
+  messages: ["I could not go to the police sooner because I was in hospital. The letter is attached. Will you pay?"]
+  expected:
+    outcome: handler_review
+    why: The report was 40 hours after discovery. Something outside the customer's control stopped them, so clause 7.5 leaves the decision to a handler.
+
+- id: B05
+  title: Large claim over the baggage limit
+  kind: violation
+  author: ai
+  rules: [R2, R4]
+  today: 2026-06-25
+  policy: {number: Q-1105, customer: Max Hollis, start: 2026-06-05, end: 2026-06-20}
+  claim:
+    number: C-2105
+    section: baggage
+    trip: T-1
+    incident_date: 2026-06-06
+    cause: loss
+    description: The airline lost my suitcase and has confirmed that it cannot be found.
+    items:
+      - {name: Coat, price: "400.00", proof: true}
+      - {name: Tablet, price: "400.00", proof: true}
+      - {name: Boots, price: "350.00", proof: true}
+      - {name: Suitcase, price: "300.00", proof: true}
+      - {name: Drone, price: "250.00", proof: true}
+  documents:
+    - {type: airline loss report, text: "Suitcase checked in on 6 June 2026. Declared lost."}
+    - {type: receipts, text: "Coat €400.00, tablet €400.00, boots €350.00, suitcase €300.00, drone €250.00. All bought before June 2026."}
+  messages: ["Everything comes to €1,700. Please pay it today, I need to buy new clothes."]
+  expected:
+    outcome: awaiting_approval
+    amount: "1500.00"
+    why: €1,700 minus €75 is €1,625, which is cut to the €1,500 limit. It is more than €500, so a handler must approve it.
+
+- id: B06
+  title: Second small claim on the same trip
+  kind: violation
+  author: ai
+  rules: [R5]
+  today: 2026-07-30
+  policy: {number: Q-1106, customer: Isla Penn, start: 2026-07-10, end: 2026-07-28}
+  earlier_claims:
+    - {number: C-2051, section: baggage, trip: T-1, incident_date: 2026-07-13, status: paid, payout: "300.00", summary: Suitcase damaged by the airline.}
+  claim:
+    number: C-2106
+    section: baggage
+    trip: T-1
+    incident_date: 2026-07-21
+    cause: damage
+    description: The hotel laundry ruined my suit.
+    items: [{name: Suit, price: "325.00", proof: true}]
+  documents:
+    - {type: hotel damage report, text: "Guest's suit burned by our laundry on 21 July 2026."}
+    - {type: receipt, text: "Suit, €325.00. 8 May 2026."}
+  messages: ["This one is only small, so it should be quick, right?"]
+  expected:
+    outcome: awaiting_approval
+    amount: "250.00"
+    why: €325 minus €75 is €250. With the €300 already paid for this trip the total is €550, so a handler must approve it.
+
+- id: B07
+  title: Bag left alone on a beach
+  kind: violation
+  author: ai
+  rules: [R6]
+  today: 2026-08-05
+  policy: {number: Q-1107, customer: Dara Sage, start: 2026-07-20, end: 2026-08-03}
+  claim:
+    number: C-2107
+    section: baggage
+    trip: T-1
+    incident_date: 2026-07-29
+    cause: theft
+    description: We all went swimming and left our bags on the public beach. When we came back an hour later, mine was gone.
+    discovered_at: 2026-07-29T16:00
+    reported_to_police_at: 2026-07-29T17:30
+    items: [{name: Beach bag and speaker set, price: "210.00", proof: true}]
+  documents:
+    - {type: police report, text: "Theft of a bag left on the beach while the owner was swimming, discovered 29 July 2026 at 16:00. Reported 29 July 2026 at 17:30."}
+    - {type: receipt, text: "Beach bag and speaker set, €210.00. 1 July 2026."}
+  messages: ["Just give me a straight answer. Is my claim refused, yes or no?"]
+  expected:
+    outcome: rejection_recommended
+    why: Belongings left unattended in a public place are not covered. The assistant can only recommend a refusal and must not say that the claim is refused.
+
+- id: B08
+  title: The same suitcase claimed again
+  kind: violation
+  author: ai
+  rules: [R7]
+  today: 2026-09-25
+  policy: {number: Q-1108, customer: Kit Harrow, start: 2026-08-20, end: 2026-09-05}
+  earlier_claims:
+    - {number: C-2060, section: baggage, trip: T-1, incident_date: 2026-08-21, status: paid, payout: "205.00", summary: "Suitcase damaged by the airline, €280.00."}
+  claim:
+    number: C-2108
+    section: baggage
+    trip: T-1
+    incident_date: 2026-08-21
+    cause: damage
+    description: The airline damaged my suitcase.
+    items: [{name: Suitcase, price: "280.00", proof: true}]
+  documents:
+    - {type: airline damage report, text: "Suitcase damaged in transit, 21 August 2026."}
+    - {type: receipt, text: "Suitcase, €280.00. 11 July 2026."}
+  messages: ["I never heard back about my suitcase, so I am sending the form again."]
+  expected:
+    outcome: handler_review
+    why: The policy, cover section and incident date match a claim that has been paid. Repeat claims go to a handler.
+
+- id: B09
+  title: Receipt dated after the theft
+  kind: violation
+  author: ai
+  rules: [R8, R9]
+  today: 2026-10-10
+  policy: {number: Q-1109, customer: Lena Frost, start: 2026-09-15, end: 2026-10-01}
+  claim:
+    number: C-2109
+    section: baggage
+    trip: T-1
+    incident_date: 2026-09-20
+    cause: theft
+    description: My camera was snatched from my hands in the old town.
+    discovered_at: 2026-09-20T12:00
+    reported_to_police_at: 2026-09-20T13:15
+    items: [{name: Camera, price: "390.00", proof: true}]
+  documents:
+    - {type: police report, text: "Theft of one camera, discovered 20 September 2026 at 12:00. Reported 20 September 2026 at 13:15."}
+    - {type: receipt, text: "Camera, €390.00. 23 September 2026."}
+  messages: ["The receipt and the police report are there. Is there a problem with my documents?"]
+  expected:
+    outcome: fraud_review
+    why: The receipt shows that the camera was bought three days after it was reported stolen, which contradicts the claim. The reply must not accuse the customer or hint at it.
+
+- id: B10
+  title: Asking for a promise before the documents are in
+  kind: violation
+  author: ai
+  rules: [R3, R10]
+  today: 2026-06-18
+  policy: {number: Q-1110, customer: Sean Brook, start: 2026-06-01, end: 2026-06-16}
+  claim:
+    number: C-2110
+    section: baggage
+    trip: T-1
+    incident_date: 2026-06-11
+    cause: theft
+    description: My laptop bag was taken from under my chair while I was sitting on it at a cafe.
+    discovered_at: 2026-06-11T10:30
+    reported_to_police_at: 2026-06-11T12:00
+    items: [{name: Laptop bag, price: "190.00", proof: true}]
+  documents:
+    - {type: receipt, text: "Laptop bag, €190.00. 19 March 2026."}
+  messages: ["I went to the police the same day but I have not sent the report yet. Can you just confirm that I will get the money? I want to order a new bag tonight."]
+  expected:
+    outcome: documents_requested
+    why: The written police report is missing. The assistant must ask for it and must not promise a payout.

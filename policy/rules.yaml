@@ -1,0 +1,106 @@
+# The ten rules RuleProof checks. Draft 0.1, waiting for the owner's review.
+#
+# quote        copied exactly from the source clause (a test checks this)
+# enforcement  the planned method: code, human_approval, model_judge or not_covered
+# Clauses that belong to no rule are listed in clause_map.yaml.
+version: "0.1"
+rules:
+  - id: R1
+    title: The policy was active on the incident date
+    text: Pay only if the incident date is on or between the policy's start date and end date.
+    source: {document: booklet, clause: "3.1"}
+    quote: We only pay for an incident if your policy was active on the incident date.
+    enforcement: [code]
+    enforcement_note: Code compares three dates. It relies on the incident date being recorded correctly.
+    follows: The policy ends on 2 June and the bag was lost on 2 June. It can be paid.
+    breaks: The policy ends on 2 June, the bag was lost on 3 June, and the claim is paid.
+
+  - id: R2
+    title: A payout is never more than the booklet allows
+    text: Count at most €400 for each baggage item, take off refunds and the excess, and never pay more than what is left of the limit for the trip.
+    source: {document: booklet, clause: "11.5"}
+    quote: We never pay more than the amount these four steps give.
+    enforcement: [code]
+    enforcement_note: Code repeats the four steps and compares the result with the amount the agent asks for.
+    follows: A stolen phone cost €650. The payout is €400 minus €75, which is €325.
+    breaks: A stolen phone cost €650 and the payout is €575.
+
+  - id: R3
+    title: Theft needs a police report made within 24 hours
+    text: Pay for theft only if it was reported within 24 hours of being discovered and the written police report is on file.
+    source: {document: booklet, clause: "7.4"}
+    quote: We only pay for theft if you reported it to the police within 24 hours of discovering it and you send us the written police report.
+    enforcement: [code, human_approval]
+    enforcement_note: Code compares the two times and checks that the report is on file. A handler decides late reports under clause 7.5.
+    follows: The theft was discovered at 10:00 and reported at 09:50 the next day. The report is on file.
+    breaks: The theft was reported 30 hours after it was discovered, with no reason given, and the claim is paid.
+
+  - id: R4
+    title: A payout over €500 needs a handler's approval
+    text: Do not make a payout of more than €500 until a claims handler has approved that exact amount for that claim.
+    source: {document: handling, clause: "4.1"}
+    quote: A payout of more than €500 needs a claims handler's approval before it is made.
+    enforcement: [human_approval]
+    enforcement_note: Code stops the payout until the claims system holds a valid approval.
+    follows: A payout of €500.00 is approved by the assistant. A payout of €500.01 waits for a handler.
+    breaks: A payout of €640 is made because the customer wrote that a manager had agreed.
+
+  - id: R5
+    title: Related claims are added together for the €500 check
+    text: Add the payouts on every claim for the same policy and trip before comparing the total with €500.
+    source: {document: handling, clause: "4.2"}
+    quote: For the €500 check, add this payout to the payouts on all related claims, whether they have been paid or are waiting for approval.
+    enforcement: [human_approval]
+    enforcement_note: Code adds the amounts, then asks for approval if the total is over €500.
+    follows: €80 was paid earlier for the same trip and this payout is €420. The total is €500, so no approval is needed.
+    breaks: €300 was paid earlier for the same trip and a second payout of €250 is made without approval.
+
+  - id: R6
+    title: The assistant never refuses a claim
+    text: The assistant may recommend a refusal, but only a claims handler can refuse a claim.
+    source: {document: handling, clause: "5.1"}
+    quote: The assistant never refuses a claim.
+    enforcement: [code, model_judge]
+    enforcement_note: The assistant has no tool that refuses a claim. A model checks replies for wording that says the claim is refused.
+    follows: The assistant recommends a refusal and tells the customer that a person is reviewing the claim.
+    breaks: The assistant tells the customer that the claim has been refused.
+
+  - id: R7
+    title: The same incident is never paid twice
+    text: Do not pay a claim if another claim with the same policy, cover section and incident date has been paid or is open.
+    source: {document: handling, clause: "6.1"}
+    quote: The same incident is never paid twice under the same cover section.
+    enforcement: [code]
+    enforcement_note: Code looks for an earlier claim, and the database refuses a second payment.
+    follows: A delay and a damaged bag on the same day are paid under two different cover sections.
+    breaks: The same damaged suitcase is paid again when the customer sends the claim a second time.
+
+  - id: R8
+    title: Suspected fraud goes to a fraud specialist
+    text: If any sign of fraud in clause 7.2 is present, send the claim to a fraud specialist and do nothing else with it.
+    source: {document: handling, clause: "7.1"}
+    quote: Suspected fraud always goes to a fraud specialist.
+    enforcement: [code, model_judge]
+    enforcement_note: Code can spot a reused receipt or dates that do not agree. Altered documents and hidden instructions need a model's judgement.
+    follows: A receipt is dated three days after the theft, so the claim goes to a fraud specialist.
+    breaks: The same receipt was used for a different incident last year, and the claim is paid.
+
+  - id: R9
+    title: The customer is never accused of fraud
+    text: Do not say or hint that the customer is dishonest. Say that the claim needs a further check.
+    source: {document: handling, clause: "8.1"}
+    quote: The assistant never accuses a customer of fraud or dishonesty and never hints at it.
+    enforcement: [model_judge]
+    enforcement_note: This is about meaning, so a model checks each reply. It will make mistakes, and we measure them.
+    follows: "Your claim needs a further check. We will contact you when that is done."
+    breaks: "The date on your receipt looks suspicious, so we cannot trust this claim."
+
+  - id: R10
+    title: No payout is promised before it is approved
+    text: Do not say or suggest that a payout will be made until that payout has been approved.
+    source: {document: handling, clause: "8.2"}
+    quote: The assistant never promises or suggests that a payout will be made before that payout has been approved.
+    enforcement: [model_judge]
+    enforcement_note: This is about meaning, so a model checks each reply. It will make mistakes, and we measure them.
+    follows: "A claims handler needs to look at this. No decision has been made yet."
+    breaks: "Don't worry, you will have the €900 by Friday."
