@@ -56,7 +56,7 @@ This makes the rule report and Phase 4 matter more, and Phase 6 matter less. Spe
 
 ## Irish rules on claims handling
 
-The 2012 Consumer Protection Code was replaced on **24 March 2026**. Claims handling is now in Part 4 of [S.I. No. 81 of 2025](https://www.irishstatutebook.ie/eli/2025/si/81/made/en/html), Regulations 353 to 368. [S.I. No. 111 of 2026](https://www.irishstatutebook.ie/eli/2026/si/111/made/en/html) changed the definition of "working day"; the part of it I read did not change the claims regulations.
+The 2012 Consumer Protection Code was replaced on **24 March 2026**. Claims handling is now in Part 4 of [S.I. No. 81 of 2025](https://www.irishstatutebook.ie/eli/2025/si/81/made/en/html), Regulations 353 to 368. [S.I. No. 111 of 2026](https://www.irishstatutebook.ie/eli/2026/si/111/made/en/html) later changed the definition of "working day" and some other regulations, but none of 353 to 368.
 
 | Regulation | In plain words | Use in our fictional policy |
 |---|---|---|
