@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">From a written rule to proof that it is enforced</title>
+  <desc id="d">A policy sentence says a payout over 500 euro needs a handler's approval. The agent asks to pay 640 euro. The guardrail answers needs approval. RuleProof then breaks that guardrail on purpose and checks whether a test notices.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#7c8db0"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="500" rx="20" fill="#0f1726"/>
+
+  <text x="48" y="66" fill="#f3f6fc" font-size="32" font-weight="700">A rule in a prompt is only a suggestion.</text>
+  <text x="48" y="100" fill="#a9b7d1" font-size="19">RuleProof follows one rule from the policy text to proof that it is enforced.</text>
+
+  <g font-size="14" font-weight="700" fill="#8fa3cc" letter-spacing="1">
+    <text x="48" y="156">1  THE POLICY SAYS</text>
+    <text x="344" y="156">2  THE AGENT ASKS</text>
+    <text x="640" y="156">3  THE GUARDRAIL DECIDES</text>
+    <text x="936" y="156">4  WE BREAK IT</text>
+  </g>
+
+  <g fill="#1a2540" stroke="#33446b" stroke-width="1.5">
+    <rect x="48" y="172" width="216" height="176" rx="14"/>
+    <rect x="344" y="172" width="216" height="176" rx="14"/>
+    <rect x="640" y="172" width="216" height="176" rx="14"/>
+    <rect x="936" y="172" width="216" height="176" rx="14"/>
+  </g>
+  <g stroke="#7c8db0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M272 260h62"/>
+    <path d="M568 260h62"/>
+    <path d="M864 260h62"/>
+  </g>
+
+  <g fill="#f3f6fc" font-size="19">
+    <text x="68" y="216">“A payout over</text>
+    <text x="68" y="244">€500 needs a</text>
+    <text x="68" y="272">handler’s</text>
+    <text x="68" y="300">approval.”</text>
+  </g>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="17">
+    <text x="364" y="224" fill="#8fd0ff">approve_claim(</text>
+    <text x="382" y="254" fill="#f3f6fc">claim=1042,</text>
+    <text x="382" y="284" fill="#f3f6fc">amount=€640</text>
+    <text x="364" y="314" fill="#8fd0ff">)</text>
+  </g>
+
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <g opacity="0.4">
+      <rect x="664" y="190" width="168" height="38" rx="19" fill="none" stroke="#7c8db0"/>
+      <text x="748" y="215" fill="#d5deef">ALLOW</text>
+      <rect x="664" y="292" width="168" height="38" rx="19" fill="none" stroke="#7c8db0"/>
+      <text x="748" y="317" fill="#d5deef">BLOCK</text>
+    </g>
+    <rect x="654" y="238" width="188" height="44" rx="22" fill="#ffc857"/>
+    <text x="748" y="266" fill="#241a00">NEEDS_APPROVAL</text>
+  </g>
+
+  <g fill="#f3f6fc" font-size="19">
+    <text x="956" y="216">Change €500</text>
+    <text x="956" y="244">to €5,000.</text>
+    <text x="956" y="290" font-weight="700" fill="#ffc857">Does any test</text>
+    <text x="956" y="318" font-weight="700" fill="#ffc857">notice?</text>
+  </g>
+
+  <rect x="48" y="384" width="1104" height="76" rx="14" fill="#16203a" stroke="#33446b" stroke-width="1.5"/>
+  <text x="72" y="416" fill="#f3f6fc" font-size="19" font-weight="700">The rule report</text>
+  <text x="72" y="443" fill="#a9b7d1" font-size="17">For every rule: how it is enforced, whether tests notice a break, what got through, what was wrongly blocked, and the delay.</text>
+</svg>
