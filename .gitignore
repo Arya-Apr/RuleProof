@@ -1,0 +1,53 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Model weights
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Source booklets are listed as links in docs/RESEARCH.md, never committed
+*.pdf
+
+# Held-out claims stay outside the repository until Phase 8
+evals/cases/held_out/*
+!evals/cases/held_out/README.md
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Private build instructions, kept only on the owner's computer
+RULEPROOF_INSTRUCTIONS.md
