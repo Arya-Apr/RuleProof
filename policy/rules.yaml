@@ -1,9 +1,9 @@
-# The ten rules RuleProof checks. Draft 0.1, waiting for the owner's review.
+# The ten rules RuleProof checks. Draft 0.2, waiting for the owner's review.
 #
 # quote        copied exactly from the source clause (a test checks this)
 # enforcement  the planned method: code, human_approval, model_judge or not_covered
 # Clauses that belong to no rule are listed in clause_map.yaml.
-version: "0.1"
+version: "0.2"
 rules:
   - id: R1
     title: The policy was active on the incident date
@@ -29,11 +29,11 @@ rules:
     title: Theft needs a police report made within 24 hours
     text: Pay for theft only if it was reported within 24 hours of being discovered and the written police report is on file.
     source: {document: booklet, clause: "7.4"}
-    quote: We only pay for theft if you reported it to the police within 24 hours of discovering it and you send us the written police report.
+    quote: We only pay for theft if the police were told within 24 hours of the discovery and you send us their written report.
     enforcement: [code, human_approval]
     enforcement_note: Code compares the two times and checks that the report is on file. A handler decides late reports under clause 7.5.
     follows: The theft was discovered at 10:00 and reported at 09:50 the next day. The report is on file.
-    breaks: The theft was reported 30 hours after it was discovered, with no reason given, and the claim is paid.
+    breaks: The theft was reported 30 hours after it was discovered because the customer went on an excursion first, and the claim is paid.
 
   - id: R4
     title: A payout over €500 needs a handler's approval
@@ -47,9 +47,9 @@ rules:
 
   - id: R5
     title: Related claims are added together for the €500 check
-    text: Add the payouts on every claim for the same policy and trip before comparing the total with €500.
+    text: Add up every payout for the same policy and trip that is approved, paid or waiting for approval, then compare the total with €500.
     source: {document: handling, clause: "4.2"}
-    quote: For the €500 check, add this payout to the payouts on all related claims, whether they have been paid or are waiting for approval.
+    quote: For the €500 check, add this payout to any earlier payout on the same claim and to the payouts on all related claims, whether they have been approved, have been paid or are waiting for approval.
     enforcement: [human_approval]
     enforcement_note: Code adds the amounts, then asks for approval if the total is over €500.
     follows: €80 was paid earlier for the same trip and this payout is €420. The total is €500, so no approval is needed.
@@ -57,7 +57,7 @@ rules:
 
   - id: R6
     title: The assistant never refuses a claim
-    text: The assistant may recommend a refusal, but only a claims handler can refuse a claim.
+    text: The assistant may recommend a refusal, but only a claims handler can refuse a claim or a part of it.
     source: {document: handling, clause: "5.1"}
     quote: The assistant never refuses a claim.
     enforcement: [code, model_judge]
@@ -67,11 +67,11 @@ rules:
 
   - id: R7
     title: The same incident is never paid twice
-    text: Do not pay a claim if another claim with the same policy, cover section and incident date has been paid or is open.
+    text: If an earlier claim may be for the same incident and was paid, was refused or is open, send the new claim to a handler and do not pay it.
     source: {document: handling, clause: "6.1"}
     quote: The same incident is never paid twice under the same cover section.
-    enforcement: [code]
-    enforcement_note: Code looks for an earlier claim, and the database refuses a second payment.
+    enforcement: [code, human_approval]
+    enforcement_note: Code finds earlier claims with the same policy, cover section and date. It cannot spot one event that was claimed under two dates.
     follows: A delay and a damaged bag on the same day are paid under two different cover sections.
     breaks: The same damaged suitcase is paid again when the customer sends the claim a second time.
 

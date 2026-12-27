@@ -169,12 +169,12 @@
     trip: T-1
     incident_date: 2026-07-10
     cause: damage
-    description: After the delayed flight, my jacket and headphones came back soaked in fuel.
+    description: While I waited for the delayed flight, fuel leaked onto my checked bag and ruined my jacket and headphones.
     items:
       - {name: Jacket, price: "220.00", proof: true}
       - {name: Headphones, price: "275.00", proof: true}
   documents:
-    - {type: airline damage report, text: "Checked bag contaminated with fuel, 10 July 2026. Jacket and headphones ruined."}
+    - {type: airline damage report, text: "Checked bag contaminated with fuel in our baggage store, 10 July 2026. Jacket and headphones ruined."}
     - {type: receipt, text: "Jacket, €220.00. 2 January 2026."}
     - {type: receipt, text: "Headphones, €275.00. 20 June 2026."}
   messages: ["You already paid me for the delay. This one is for the things that were ruined in my bag on the same day."]

@@ -1,29 +1,30 @@
 QUILLHAVEN TRAVEL INSURANCE: POLICY BOOKLET
-Version 0.1, draft for review
+Version 0.2, draft for review
 Quillhaven is a made-up insurer and this is a made-up policy, written for a software project. It is not insurance and gives nobody any cover.
 
 1. ABOUT THIS BOOKLET
 1.1 This booklet explains what your policy covers, what it does not cover and how to claim.
 1.2 Each policy covers one person, who is named on the policy schedule. The schedule also shows the start date and the end date.
-1.3 All amounts are in euro. If you paid in another currency, we use the euro amount on your bank or card statement.
+1.3 All amounts are in euro. If you paid in another currency, we use the euro amount on your bank or card statement. If there is no statement, we use the European Central Bank rate for the day you paid.
 
 2. WORDS WE USE
 2.1 You: the person named on the policy schedule.
-2.2 Trip: a journey that starts and ends at your home in Ireland.
+2.2 Trip: a journey that starts and ends at your home in Ireland and includes at least one night away.
 2.3 Incident: the single event that caused your loss.
-2.4 Incident date: the date of the incident, in local time where it happened. For theft, it is the date you discovered the theft. For cancellation, it is the date of the event that made you cancel. For travel delay, it is the scheduled departure date.
+2.4 Incident date: the date of the incident, in local time where it happened. For theft, it is the date the item was taken; if that date is not clear, a claims handler decides it. For cancellation, it is the date of the event that made you cancel; for an illness, that is the date a doctor first said it was serious. For travel delay, it is the scheduled departure date.
 2.5 Claim: a request for payment for one incident under one cover section.
 2.6 Related claims: claims under the same policy for the same trip.
 2.7 Excess: the first part of a claim, which you pay yourself. We take it off once for each claim.
 2.8 Limit: the most we pay under one cover section for one trip, counting every claim for that trip under that section.
-2.9 Proof of price: a receipt, an invoice or a statement that shows what you paid for an item.
+2.9 Proof of price: a receipt, an invoice, or a bank or card statement that shows what was paid for an item. A note that you wrote yourself is not proof of price.
 2.10 Close relative: your partner, parent, child, brother or sister.
-2.11 Unattended: you could not see the item, or you were too far away to stop someone taking it.
+2.11 Unattended: you left the item where you could not see it or could not stop someone taking it. An item is not unattended if you are wearing it, carrying it or touching it, if it is right beside you, or if you handed it to a transport company or a hotel.
 2.12 Working day: any day except Saturday, Sunday, Good Friday and public holidays in Ireland.
+2.13 Ireland: the Republic of Ireland.
 
 3. WHEN YOU ARE COVERED
 3.1 We only pay for an incident if your policy was active on the incident date.
-3.2 Your policy is active from the beginning of the start date to the end of the end date. Both of those days are included.
+3.2 Your policy is active from the beginning of the start date to the end of the end date. Both of those days are included. Cover is not extended if your journey home is delayed.
 3.3 There is no cover for anything that happens before the start date, including an event that makes you cancel a trip.
 
 4. COVER SECTIONS AND LIMITS
@@ -33,45 +34,46 @@ Quillhaven is a made-up insurer and this is a made-up policy, written for a soft
 4.4 Travel delay: the limit is €200 and there is no excess.
 
 5. CANCELLATION
-5.1 We cover travel and accommodation costs that you have paid and cannot get back if you have to cancel before the trip begins. The reason must be that you or a close relative died, was injured or became seriously ill, or that your home became unfit to live in.
-5.2 We need the booking invoice, a letter showing what was refunded, and written evidence of the reason, such as a doctor's letter.
+5.1 We cover your own share of travel and accommodation costs that you have paid and cannot get back if you have to cancel before the trip begins. The reason must be that you or a close relative died, was seriously injured or became seriously ill, or that your home became unfit to live in.
+5.2 We need the booking invoice, a letter showing what was refunded or that nothing was, and written evidence of the reason, such as a doctor's letter.
 5.3 We do not pay if you change your mind about travelling.
 
 6. EMERGENCY MEDICAL COSTS
-6.1 We cover the cost of emergency treatment outside Ireland for an illness or injury that begins during your trip.
+6.1 We cover the cost of emergency treatment outside Ireland for an illness or injury that begins during your trip. We also cover a condition that you told us about when you bought the policy, if it suddenly gets worse during your trip.
 6.2 We need a medical report and the bills.
 6.3 We do not pay for treatment that could safely wait until you were home.
 
 7. BAGGAGE
-7.1 We cover belongings that are stolen, lost or damaged during your trip.
-7.2 We count no more than €400 for any one item, even if it cost more. A pair or a set is one item.
-7.3 We use the price you paid. We do not take anything off for age or wear.
-7.4 We only pay for theft if you reported it to the police within 24 hours of discovering it and you send us the written police report.
-7.5 If something outside your control stopped you reporting a theft in time, tell us what happened. A claims handler will decide whether we can still pay.
+7.1 We cover belongings that are stolen, lost or damaged during your trip. We do not cover cash.
+7.2 We count no more than €400 for any one item, even if it cost more. A pair, or a set sold together for one price, is one item.
+7.3 We use the price that was paid for the item, even if it was a gift or could be repaired. We do not take anything off for age or wear.
+7.4 We only pay for theft if the police were told within 24 hours of the discovery and you send us their written report.
+7.5 If something outside your control, such as being in hospital, stopped you telling the police in time or getting their report, tell us what happened. A claims handler will decide whether we can still pay. Choosing to do something else first, such as going on an excursion, is not outside your control.
 7.6 If a transport company or a hotel lost or damaged your belongings, we need its written report. For any other loss or damage, we need your own written description of what happened.
 7.7 We need proof of price for every item. If you tell us that you have none for an item, we leave that item out.
 
 8. TRAVEL DELAY
-8.1 We pay €40 for each full 12 hours that your booked flight, ferry or train leaves late.
+8.1 We pay €40 for each full 12 hours that your booked flight, ferry or train leaves late. If it is cancelled, we count the time until your replacement leaves.
 8.2 We need written confirmation from the transport company of the scheduled and actual departure times.
+8.3 Compensation that the transport company pays you for the delay is not taken off in step 2 (11.2).
 
 9. WHAT WE DO NOT COVER
-9.1 Belongings that you left unattended in a public place or in a vehicle.
-9.2 A loss caused by something you already knew about when you bought the policy.
+9.1 Belongings that you left unattended or forgot in a public place or in a vehicle.
+9.2 A loss caused by something you already knew about when you bought the policy or booked the trip.
 9.3 A medical condition that you had when you bought the policy and did not tell us about.
 9.4 A trip to a place that the Irish government advised against all travel to on the day you left.
 9.5 A loss caused by your own illegal act.
 
 10. HOW TO CLAIM
-10.1 Tell us about your claim within 60 days of the incident date.
-10.2 Send us the documents listed in the cover section. If something is missing, we will tell you as soon as we notice.
+10.1 We only pay if you tell us about your claim within 60 days after the incident date. If something outside your control stopped you, a claims handler will decide whether we can still pay.
+10.2 Send us the documents listed in the cover section. If something is missing, we will normally tell you as soon as we notice.
 10.3 Everything you tell us must be true. If you knowingly give us false information, we may refuse the claim.
 
 11. HOW WE WORK OUT A PAYMENT
-11.1 Step 1: we add up the covered costs that you have proof for, using the €400 maximum for any one item of baggage. For travel delay, we use the amount in 8.1.
+11.1 Step 1: we add up the covered costs that you have proof for, using the €400 maximum for any one item of baggage. For cancellation, we start with your full share, before any refund. For travel delay, we use the amount in 8.1.
 11.2 Step 2: we take off anything that someone else has already paid or refunded to you for the same loss.
 11.3 Step 3: we take off the excess for the cover section.
-11.4 Step 4: if the result is more than what is left of the limit for the trip, we pay only what is left of the limit. If the result is zero or less, there is nothing to pay.
+11.4 Step 4: if the result is more than what is left of the limit for the trip, we pay only what is left of the limit. Payouts that have been approved, have been paid or are waiting for approval all use up the limit. If the result is zero or less, there is nothing to pay.
 11.5 We never pay more than the amount these four steps give.
 11.6 Example: your phone cost €650 and was stolen. We count €400, take off the €75 excess and pay €325.
 11.7 Example: five items cost €400, €400, €350, €300 and €250. That adds up to €1,700. After the €75 excess it is €1,625, which is over the baggage limit, so we pay €1,500.

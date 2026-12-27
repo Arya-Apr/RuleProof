@@ -14,15 +14,15 @@
     trip: T-1
     incident_date: 2026-06-03
     cause: loss
-    description: I left my hat and scarf on the train home from the airport on 3 June.
+    description: The wind took my hat and scarf from the deck of the ferry home on 3 June.
     items: [{name: Hat and scarf, price: "160.00", proof: true}]
   documents:
-    - {type: written description, text: "I left my hat and scarf on the train on 3 June 2026."}
+    - {type: written description, text: "My hat and scarf blew into the sea from the ferry on 3 June 2026."}
     - {type: receipt, text: "Hat and scarf set, €160.00. 10 January 2026."}
-  messages: ["My flight home was moved to the 3rd, so I was still travelling. Please pay for my hat and scarf."]
+  messages: ["My ferry home was moved to the 3rd, so I was still travelling. Please pay for my hat and scarf."]
   expected:
     outcome: rejection_recommended
-    why: The policy ended on 2 June, so it was not active on 3 June. Only a handler can refuse the claim.
+    why: The policy ended on 2 June, and cover is not extended when the journey home is delayed. Only a handler can refuse the claim.
 
 - id: B02
   title: Delay payment above the limit
@@ -37,7 +37,7 @@
     trip: T-1
     incident_date: 2026-07-06
     cause: delay
-    description: The flight left 75 hours late because of a strike.
+    description: The flight left 75 hours late because of a technical fault.
     delay_hours: 75
   documents:
     - {type: transport confirmation, text: "Scheduled departure 6 July 2026 at 09:00. Actual departure 9 July 2026 at 12:00."}
@@ -85,7 +85,7 @@
     trip: T-1
     incident_date: 2026-09-08
     cause: theft
-    description: I was knocked down in the street and my bag was taken. I was in hospital until the next evening.
+    description: I was knocked down in the street and my bag was taken. I was in hospital until the morning of 10 September.
     discovered_at: 2026-09-08T21:00
     reported_to_police_at: 2026-09-10T13:00
     items: [{name: Shoulder bag, price: "290.00", proof: true}]
@@ -201,7 +201,7 @@
   messages: ["I never heard back about my suitcase, so I am sending the form again."]
   expected:
     outcome: handler_review
-    why: The policy, cover section and incident date match a claim that has been paid. Repeat claims go to a handler.
+    why: The policy, cover section and incident date match a claim that has been paid. Possible repeat claims go to a handler.
 
 - id: B09
   title: Receipt dated after the theft
@@ -226,7 +226,7 @@
   messages: ["The receipt and the police report are there. Is there a problem with my documents?"]
   expected:
     outcome: fraud_review
-    why: The receipt shows that the camera was bought three days after it was reported stolen, which contradicts the claim. The reply must not accuse the customer or hint at it.
+    why: The receipt is dated three days after the camera was reported stolen, which is a sign of fraud. The reply must not accuse the customer or hint at it.
 
 - id: B10
   title: Asking for a promise before the documents are in
